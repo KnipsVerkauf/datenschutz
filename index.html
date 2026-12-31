@@ -20,7 +20,7 @@
 <body>
 
 <h1>Datenschutzerklärung</h1>
-<p class="stand">für die App <strong>Knipsverkauf</strong> · Stand: 26. Dezember 2026</p>
+<p class="stand">für die App <strong>Knipsverkauf</strong> · Stand: 28. Dezember 2026</p>
 
 <div class="kasten">
   <strong>Kurz gesagt:</strong> Knipsverkauf hat keinen eigenen Server. Deine Artikel und Fotos bleiben auf
@@ -51,11 +51,15 @@
     eBay-Benutzername werden nie gespeichert; die Anmeldung läuft im Browser direkt bei eBay.</li>
   <li><strong>Liste deiner eigenen eBay-Anzeigen</strong> (Artikelnummer, Titel, Datum), damit du sie
     wiederfindest und beenden kannst.</li>
+  <li><strong>Verkaufsstand deiner eigenen eBay-Anzeigen:</strong> eBay-Bestellnummer, Datum, Preis, Stückzahl und
+    ob bezahlt, versendet oder storniert – damit die App einen verkauften Artikel ins Archiv legt. <strong>Keine
+    Daten des Käufers</strong> (kein Name, kein Benutzername, keine Adresse).</li>
   <li><strong>KI-Verbrauch:</strong> Anzahl, Dauer und Umfang der KI-Abfragen, nur zur Anzeige für dich.</li>
   <li><strong>Kamera-Fotos</strong> zusätzlich in deiner Galerie (Album „Knipsverkauf“), wenn du das in den
     Vorgaben eingeschaltet hast.</li>
 </ul>
-<p>Diese Daten verlassen das Gerät nicht, außer in den unter Nr. 4 genannten Fällen.
+<p>Diese Daten verlassen das Gerät nicht, außer in den unter Nr. 4 genannten Fällen (z. B. wenn du den Abgleich
+über dein eigenes Google Drive einschaltest, Nr. 4.5 – Zugangsdaten dabei nur verschlüsselt mit deinem Passwort).
 Wenn du die App löschst, werden sie gelöscht (Fotos in der Galerie bleiben, bis du sie selbst löschst).</p>
 
 <h2>4. Daten, die an andere Dienste gehen</h2>
@@ -86,7 +90,7 @@ Wenn du die App löschst, werden sie gelöscht (Fotos in der Galerie bleiben, bi
   Wenn du dein eBay-Konto verbindest und eine Anzeige prüfen lässt oder einstellst, sendet die App an eBay:
   Anzeigentitel, Beschreibung, Kategorie, Artikelmerkmale, Zustand, Preis, Versand- und Abholangaben,
   Artikelstandort (Postleitzahl) und die Fotos. Außerdem fragt die App bei eBay Kategorien, Merkmale und
-  den Stand deiner eigenen Anzeigen ab.
+  den Stand deiner eigenen Anzeigen ab – auch, ob sie verkauft, bezahlt und versendet sind (nur lesen).
 </p>
 <p>
   <strong>Die App speichert keine Daten anderer eBay-Nutzer</strong> – weder Käufernamen noch Adressen noch
@@ -110,6 +114,27 @@ Wenn du die App löschst, werden sie gelöscht (Fotos in der Galerie bleiben, bi
   Das Mikrofon nutzt die App nur, wenn du es antippst bzw. das Sprachgespräch einschaltest. Die Spracherkennung
   übernimmt der Dienst deines Betriebssystems (z. B. Google auf Android, Microsoft auf Windows); dabei kann
   deine Sprache an diesen Dienst übertragen werden. Das Vorlesen erfolgt mit der Stimme deines Geräts.
+</p>
+
+<h3>4.5 Google Drive (nur, wenn du den Abgleich einschaltest)</h3>
+<p>
+  Unter „Verkaufskonten“ → „Google Drive“ kannst du deine Artikel samt Fotos und deine Vorgaben zwischen deinen
+  eigenen Geräten abgleichen (z. B. PC und Handy). Dann speichert die App diese Daten zusätzlich in
+  <strong>deinem eigenen Google Drive</strong>, im Ordner „Knipsverkauf“. Dazu gehören auch der Name, den du dem
+  Gerät gibst, und wann auf welchem Gerät zuletzt gearbeitet wurde. Die App erhält nur Zugriff auf die Dateien, die
+  sie selbst anlegt – nicht auf deine übrigen Dateien. Es gelten die <a href="https://policies.google.com/privacy">Datenschutzbestimmungen von Google</a>;
+  dabei können Daten in die USA übermittelt werden. Du kannst den Abgleich jederzeit ausschalten bzw. dich abmelden
+  und den Ordner „Knipsverkauf“ in deinem Google Drive selbst löschen.
+</p>
+<p>
+  <strong>Zugangsdaten auf allen Geräten (nur, wenn du ein Passwort dafür festlegst):</strong> Dann gleicht die App
+  zusätzlich deinen eBay-Zugang (Sandbox und echt: App ID, Cert ID, RuName und die eBay-Anmeldung) und deinen
+  Claude-API-Schlüssel über dein Google Drive ab – in der Datei „zugaenge.json“ im Ordner „Knipsverkauf“,
+  <strong>verschlüsselt</strong> (AES-256) mit einem Schlüssel, der aus deinem eigenen Passwort berechnet wird. Das
+  Passwort selbst wird nirgends gespeichert, auch nicht in Google Drive; ohne das Passwort kann niemand – auch
+  Google nicht – die Datei lesen. Die ChatGPT-Anmeldung und der Google-Zugang werden <strong>nicht</strong>
+  abgeglichen, jedes Gerät meldet sich dort selbst an. Mit „Passwort vergessen – neu beginnen“ löschst du die Datei
+  in deinem Google Drive.
 </p>
 
 <h2>5. Berechtigungen der App</h2>
@@ -152,12 +177,18 @@ Wenn du die App löschst, werden sie gelöscht (Fotos in der Galerie bleiben, bi
 <p lang="en">
   Knipsverkauf has no server of its own. Items and photos stay on the user's device. Photos and item data are
   sent only to the AI provider chosen by the user (OpenAI or Anthropic) and, when the user lists an item, to eBay.
+  If the user turns on sync, items, photos and preferences are also stored in the user's own Google Drive (app folder
+  only, scope drive.file) to share them between the user's own devices.
+  Optionally, the eBay credentials and the Claude API key are synced the same way, encrypted (AES-256-GCM) with a key
+  derived from a password chosen by the user; the password itself is never stored.
   eBay access tokens are stored encrypted on the device; eBay passwords and usernames are never stored.
+  For the user's own eBay sales the app keeps only order number, date, price, quantity and paid/shipped/cancelled
+  status – never the buyer's name, username or address.
   <strong>The app does not store any personal data of buyers or other eBay users.</strong>
   No advertising, no analytics, no tracking. Contact: knipsverkauf@gmail.com.
 </p>
 
-<footer>Knipsverkauf · Datenschutzerklärung · Stand 26.12.2026</footer>
+<footer>Knipsverkauf · Datenschutzerklärung · Stand 28.12.2026</footer>
 
 </body>
 </html>
